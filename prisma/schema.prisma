@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SlotCategory {
+  TRANSPORT
+  ACCOMMODATION
+  FOOD
+  ACTIVITIES
+
+  @@map("slot_category")
+}
+
+enum FoodSubcategory {
+  BREAKFAST
+  LUNCH
+  DINNER
+  OTHERS
+
+  @@map("food_subcategory")
+}
+
+enum OptionStatus {
+  CANDIDATE
+  FINALIZED
+  ARCHIVED
+
+  @@map("option_status")
+}
+
+enum TransportMode {
+  FLIGHT
+  TRAIN
+  MRT
+  BUS
+  TAXI
+  OTHERS
+
+  @@map("transport_mode")
+}
+
+model User {
+  id                      String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                   String                   @unique @db.VarChar(255)
+  name                    String?                  @db.VarChar(150)
+  passwordHash            String?                  @map("password_hash")
+  emailVerifiedAt         DateTime?                @map("email_verified_at") @db.Timestamptz(6)
+  googleSub               String?                  @unique @map("google_sub") @db.VarChar(255)
+  avatarUrl               String?                  @map("avatar_url")
+  createdAt               DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  emailVerificationTokens EmailVerificationToken[]
+  trips                   Trip[]
+
+  @@map("users")
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash") @db.VarChar(255)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("email_verification_tokens")
+}
+
+model Trip {
+  id                    String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                String     @map("user_id") @db.Uuid
+  title                 String     @db.VarChar(255)
+  destination           String     @db.VarChar(255)
+  normalizedDestination String?    @default(dbgenerated()) @map("normalized_destination") @db.VarChar(255)
+  isOpenPeriod          Boolean    @default(false) @map("is_open_period")
+  startDate             DateTime?  @map("start_date") @db.Date
+  endDate               DateTime?  @map("end_date") @db.Date
+  durationDays          Int        @default(1) @map("duration_days")
+  openPeriodLabel       String     @default("OPEN") @map("open_period_label") @db.VarChar(100)
+  notes                 String?
+  createdAt             DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user                  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plans                 TripPlan[]
+
+  @@map("trips")
+}
+
+model TripPlan {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tripId      String    @map("trip_id") @db.Uuid
+  name        String    @db.VarChar(150)
+  description String?
+  isPrimary   Boolean   @default(false) @map("is_primary")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  trip        Trip      @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  days        PlanDay[]
+
+  @@map("trip_plans")
+}
+
+model PlanDay {
+  id        String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  planId    String          @map("plan_id") @db.Uuid
+  dayNumber Int             @map("day_number")
+  title     String?         @db.VarChar(150)
+  notes     String?
+  plan      TripPlan        @relation(fields: [planId], references: [id], onDelete: Cascade)
+  slots     ItinerarySlot[]
+
+  @@unique([planId, dayNumber])
+  @@map("plan_days")
+}
+
+model ItinerarySlot {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  planDayId String           @map("plan_day_id") @db.Uuid
+  category  SlotCategory
+  foodType  FoodSubcategory? @map("food_type")
+  slotTitle String?          @map("slot_title") @db.VarChar(150)
+  sortOrder Int              @default(0) @map("sort_order")
+  startTime DateTime?        @map("start_time") @db.Time(6)
+  endTime   DateTime?        @map("end_time") @db.Time(6)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  planDay   PlanDay          @relation(fields: [planDayId], references: [id], onDelete: Cascade)
+  options   SlotOption[]
+
+  @@map("itinerary_slots")
+}
+
+model SlotOption {
+  id            String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slotId        String              @map("slot_id") @db.Uuid
+  title         String              @db.VarChar(255)
+  description   String?
+  googleMapsUrl String?             @map("google_maps_url")
+  thumbnailUrl  String?             @map("thumbnail_url")
+  placeAddress  String?             @map("place_address")
+  placeMeta       String?             @map("place_meta")
+  bookingText     String?             @map("booking_text")
+  transportMode   TransportMode?      @map("transport_mode")
+  transportFrom   String?             @map("transport_from") @db.VarChar(255)
+  transportTo     String?             @map("transport_to") @db.VarChar(255)
+  transportNumber String?             @map("transport_number") @db.VarChar(100)
+  status          OptionStatus        @default(CANDIDATE)
+  sortOrder     Int                 @default(0) @map("sort_order")
+  createdAt     DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  slot          ItinerarySlot       @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  attachments   BookingAttachment[]
+
+  @@map("slot_options")
+}
+
+model BookingAttachment {
+  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  optionId         String     @map("option_id") @db.Uuid
+  fileName         String     @map("file_name") @db.VarChar(255)
+  fileUrl          String     @map("file_url")
+  mimeType         String     @map("mime_type") @db.VarChar(100)
+  fileSizeBytes    Int        @map("file_size_bytes")
+  externalProvider String?    @map("external_provider") @db.VarChar(100)
+  externalMetadata Json?      @map("external_metadata")
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  option           SlotOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@map("booking_attachments")
+}

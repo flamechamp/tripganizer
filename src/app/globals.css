@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #fff8f5;
+  --color-amber-sun: #FFB800;
+  --color-teal-marine: #06B6D4;
+  --color-text-espresso: #1C1917;
+  --color-badge-activity-bg: #F5F3FF;
+  --color-surface-bright: #fff8f5;
+  --color-tertiary-fixed-dim: #ffba20;
+  --color-on-primary-container: #5a0c00;
+  --color-teal-marine-border: #A5F3FC;
+  --color-amber-warm-bg: #FEF3C7;
+  --color-background: #fff8f5;
+  --color-canvas-peach: #FFF7ED;
+  --color-surface-container-low: #faf2ee;
+  --color-on-tertiary-fixed: #271900;
+  --color-on-error-container: #93000a;
+  --color-inverse-surface: #33302d;
+  --color-secondary-container: #57dffe;
+  --color-on-secondary-container: #006172;
+  --color-surface-container-lowest: #ffffff;
+  --color-badge-finalized-bg: #ECFDF5;
+  --color-error: #ba1a1a;
+  --color-surface-variant: #e9e1dd;
+  --color-surface-container: #f4ece8;
+  --color-tertiary-fixed: #ffdea8;
+  --color-on-secondary-fixed: #001f26;
+  --color-badge-finalized-border: #A7F3D0;
+  --color-error-container: #ffdad6;
+  --color-badge-activity-violet: #8B5CF6;
+  --color-on-tertiary-container: #3b2800;
+  --color-outline: #8f7069;
+  --color-border-subtle: #F3E8E2;
+  --color-badge-food-border: #FFEDD5;
+  --color-on-primary-fixed: #3d0600;
+  --color-on-tertiary: #ffffff;
+  --color-surface-card: #FFFFFF;
+  --color-primary-fixed-dim: #ffb4a3;
+  --color-badge-transport-border: #BAE6FD;
+  --color-primary-container: #ff5a36;
+  --color-surface-container-highest: #e9e1dd;
+  --color-on-primary: #ffffff;
+  --color-tertiary-container: #bf8900;
+  --color-on-tertiary-fixed-variant: #5e4200;
+  --color-badge-transport-sky: #0284C7;
+  --color-secondary-fixed: #acedff;
+  --color-canvas-cream: #FFFDF9;
+  --color-coral-hover: #E84E2C;
+  --color-secondary: #00687a;
+  --color-on-surface-variant: #78716C;
+  --color-teal-marine-bg: #ECFEFF;
+  --color-badge-food-bg: #FFF7ED;
+  --color-badge-transport-bg: #F0F9FF;
+  --color-on-secondary: #ffffff;
+  --color-badge-activity-border: #DDD6FE;
+  --color-tertiary: #7c5800;
+  --color-surface-dim: #e0d8d5;
+  --color-on-surface: #1C1917;
+  --color-on-secondary-fixed-variant: #004e5c;
+  --color-on-background: #1C1917;
+  --color-coral-subtle: #FFF0ED;
+  --color-on-primary-fixed-variant: #8c1900;
+  --color-border-warm: #FED7AA;
+  --color-badge-finalized-mint: #059669;
+  --color-surface-tint: #b52603;
+  --color-on-error: #ffffff;
+  --color-primary-fixed: #ffdad2;
+  --color-inverse-on-surface: #f7efeb;
+  --color-outline-variant: #e3beb6;
+  --color-text-muted: #78716C;
+  --color-primary: #FF5A36;
+  --color-surface-container-high: #eee7e3;
+  --color-inverse-primary: #ffb4a3;
+  --color-badge-food-saffron: #F97316;
+  --color-secondary-fixed-dim: #4cd7f6;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-margin: 2rem;
+  --spacing-margin-mobile: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-mobile: 0.75rem;
+
+  --font-display-hero: "Plus Jakarta Sans", sans-serif;
+  --font-headline-lg: "Plus Jakarta Sans", sans-serif;
+  --font-headline-md: "Plus Jakarta Sans", sans-serif;
+  --font-headline-sm: "Plus Jakarta Sans", sans-serif;
+  --font-body-lg: "Plus Jakarta Sans", sans-serif;
+  --font-body-md: "Plus Jakarta Sans", sans-serif;
+  --font-body-sm: "Plus Jakarta Sans", sans-serif;
+  --font-label-sm: "Plus Jakarta Sans", sans-serif;
+  --font-badge-label: "Space Grotesk", monospace;
+  --font-mono-metric: "Space Grotesk", monospace;
+  --font-mono-time: "Space Grotesk", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #fff8f5;
+    color: #1C1917;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
